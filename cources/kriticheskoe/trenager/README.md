@@ -51,6 +51,12 @@
 - `exercises/example-icecream-sunburn.json` — простой пример о мороженом, жаре и солнечных ожогах.
 - `exercises/example-tips-delivery.json` — рабочий пример о чаевых и скорости доставки.
 - `exercises/example-flexible-burnout.json` — сложный пример о гибком графике и выгорании.
+- `exercises/example-reminder-bills.json` — простой случайный эксперимент с напоминанием об оплате.
+- `exercises/example-coffee-bus.json` — простой пример о кофе и задержке автобуса.
+- `exercises/example-walk-mood.json` — пример о прогулках, погоде и настроении.
+- `exercises/example-discount-basket.json` — пример о промокоде и условии его выдачи.
+- `exercises/example-remote-productivity.json` — сложный пример об удалённой работе и выборе команд.
+- `exercises/example-tutor-exam.json` — сложный пример о репетиторе и исходном уровне учеников.
 
 ## Файлы приложения
 
