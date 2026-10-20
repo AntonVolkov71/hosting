@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный тренажёр причинных и вероятностных рассуждений">
+  <title>Причинность и вероятностные выводы — тренажёр</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/validator.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К упражнению</a>
+  <header class="hero">
+    <div class="hero__copy">
+      <a class="back-link" href="index.html">← Все тренажёры</a>
+      <p class="eyebrow">Тренажёр критического мышления</p>
+      <h1>Причинность и вероятностные выводы</h1>
+      <p class="hero__lead">Разбирайте причинность, замечайте логические ловушки и проверяйте выводы числами — спокойно, по шагам, без оценочных ярлыков.</p>
+    </div>
+    <div class="hero__mark" aria-hidden="true"><span>?</span><i></i></div>
+  </header>
+
+  <main class="shell">
+    <aside class="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <p class="eyebrow">Библиотека</p>
+        <h2 id="library-title">Упражнения <span class="exercise-count" id="exercise-count"></span></h2>
+      </div>
+
+      <div id="load-messages" class="messages" aria-live="polite"></div>
+
+      <fieldset class="filter">
+        <legend>Уровень</legend>
+        <div class="segmented" id="difficulty-filter">
+          <label><input type="radio" name="difficulty" value="all" checked><span>Все</span></label>
+          <label><input type="radio" name="difficulty" value="easy"><span>Легко</span></label>
+          <label><input type="radio" name="difficulty" value="medium"><span>Средне</span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span>Сложно</span></label>
+        </div>
+      </fieldset>
+
+      <div id="exercise-list" class="exercise-list" aria-live="polite"></div>
+
+      <section class="stats-card" aria-labelledby="stats-title">
+        <div><p class="eyebrow">Локально</p><h3 id="stats-title">Ваш прогресс</h3></div>
+        <dl id="stats-summary"></dl>
+        <button class="text-button danger" id="reset-all" type="button">Стереть все данные</button>
+      </section>
+    </aside>
+
+    <section class="workspace" id="workspace" tabindex="-1">
+      <article id="exercise-header" class="exercise-header"></article>
+
+      <nav class="step-nav" aria-label="Шаги упражнения" id="step-nav"></nav>
+
+      <div class="mode-panel">
+        <div>
+          <p class="mode-panel__title">Режим проверки</p>
+          <p id="mode-help">Показать точный ответ целиком.</p>
+        </div>
+        <div class="mode-switch" role="radiogroup" aria-label="Режим проверки">
+          <label><input type="radio" name="mode" value="reference" checked><span>Эталон</span></label>
+          <label><input type="radio" name="mode" value="automatic"><span>Авто</span></label>
+        </div>
+      </div>
+
+      <form id="step-form" class="step-card" novalidate></form>
+
+      <div class="actions" id="actions">
+        <button class="button button--ghost" id="prev-step" type="button">← Назад</button>
+        <button class="button button--primary" id="check-step" type="button">Проверить шаг</button>
+        <button class="button button--ghost" id="next-step" type="button">Далее →</button>
+      </div>
+      <section id="feedback" class="feedback" aria-live="polite" tabindex="-1"></section>
+
+      <footer class="workspace-footer">
+        <p>Ответы остаются только в этом браузере.</p>
+        <button class="text-button danger" id="reset-current" type="button">Сбросить это упражнение</button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <p class="eyebrow">Подтверждение</p>
+      <h2 id="dialog-title">Удалить данные?</h2>
+      <p id="dialog-text">Это действие нельзя отменить.</p>
+      <div class="dialog-actions">
+        <button class="button button--ghost" value="cancel">Отмена</button>
+        <button class="button button--danger" value="confirm">Удалить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,46 @@
+:root {
+  --text: #202020;
+  --muted: #666;
+  --line: #d8d8d8;
+  --background: #f7f7f7;
+  --surface: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid #222; outline-offset: 3px; }
+
+.page {
+  width: min(860px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+header { max-width: 720px; margin-bottom: 3rem; }
+.section-label { margin: 0 0 .5rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; letter-spacing: -.025em; }
+.intro { margin: 1rem 0 0; color: var(--muted); font-size: 1.05rem; }
+h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+
+.trainer-list { margin: 0; padding: 0; list-style: none; }
+.trainer-list li { margin-bottom: .75rem; }
+.trainer-list a { display: block; padding: 1.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); text-decoration: none; }
+.trainer-list a:hover { border-color: var(--text); }
+.trainer-title { display: block; font-size: 1.2rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.trainer-description { display: block; margin-top: .45rem; }
+.trainer-meta { display: block; margin-top: .65rem; color: var(--muted); font-size: .82rem; }
+
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .page { padding: 2rem 0; }
+  header { margin-bottom: 2rem; }
+}

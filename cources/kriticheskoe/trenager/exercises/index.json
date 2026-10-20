@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "exerciseFiles": [
+    "demo-software-sale.json",
+    "example-coffee-productivity.json",
+    "example-training-results.json",
+    "example-sleep-results.json",
+    "example-advertising-sales.json",
+    "example-umbrella-rain.json",
+    "example-music-cleaning.json",
+    "example-phone-sleep.json",
+    "example-office-promotion.json",
+    "example-icecream-sunburn.json",
+    "example-tips-delivery.json",
+    "example-flexible-burnout.json",
+    "example-reminder-bills.json",
+    "example-coffee-bus.json",
+    "example-walk-mood.json",
+    "example-discount-basket.json",
+    "example-remote-productivity.json",
+    "example-tutor-exam.json"
+  ]
+}

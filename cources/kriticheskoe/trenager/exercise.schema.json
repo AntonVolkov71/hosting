@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/critical-thinking-trainer/exercise.schema.json",
+  "title": "Упражнение тренажёра критического мышления",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "revision", "title", "difficulty", "tags", "source", "instructions", "passage", "steps"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "note"],
+      "properties": {
+        "kind": { "enum": ["provided", "authored", "adapted"] },
+        "note": { "type": "string" }
+      }
+    },
+    "instructions": { "type": "string", "minLength": 1 },
+    "passage": { "type": "string", "minLength": 1 },
+    "steps": {
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/causalityStep" },
+        { "$ref": "#/$defs/fallaciesStep" },
+        { "$ref": "#/$defs/probabilityStep" }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$" },
+    "rubric": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "causalityStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "prompt", "claims", "methods", "expectedClaimIds", "expectedMethodIdsByClaim", "explanationPrompt", "referenceText", "rubric"],
+      "properties": {
+        "type": { "const": "causality" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "claims": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } },
+        "methods": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } },
+        "expectedClaimIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "expectedMethodIdsByClaim": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+        },
+        "explanationPrompt": { "type": "string" },
+        "referenceText": { "type": "string" },
+        "rubric": { "$ref": "#/$defs/rubric" }
+      }
+    },
+    "fallacyCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "quote", "options", "correctOptionId", "explanation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "quote": { "type": "string", "minLength": 1 },
+        "options": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/choice" } },
+        "correctOptionId": { "$ref": "#/$defs/id" },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fallaciesStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "prompt", "cases"],
+      "properties": {
+        "type": { "const": "fallacies" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/fallacyCase" } }
+      }
+    },
+    "probabilityProblem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claim", "givens", "rowLabels", "columnLabels", "correctCells", "tolerance", "question", "answerFormatHint", "correctProbability", "verdictOptions", "correctVerdict", "explanationPrompt", "referenceText", "rubric", "formalTextChecks"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "claim": { "type": "string" },
+        "givens": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "rowLabels": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+        "columnLabels": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+        "correctCells": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r1c1", "r1c2", "r2c1", "r2c2"],
+          "properties": {
+            "r1c1": { "type": "number", "minimum": 0, "maximum": 1 },
+            "r1c2": { "type": "number", "minimum": 0, "maximum": 1 },
+            "r2c1": { "type": "number", "minimum": 0, "maximum": 1 },
+            "r2c2": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "tolerance": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.1 },
+        "question": { "type": "string" },
+        "answerFormatHint": { "type": "string", "minLength": 1 },
+        "correctProbability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "verdictOptions": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/choice" } },
+        "correctVerdict": { "enum": ["supported", "not_supported", "insufficient_data"] },
+        "explanationPrompt": { "type": "string" },
+        "referenceText": { "type": "string" },
+        "rubric": { "$ref": "#/$defs/rubric" },
+        "formalTextChecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "anyOf"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "anyOf": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        }
+      }
+    },
+    "probabilityStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "prompt", "problems"],
+      "properties": {
+        "type": { "const": "probability" },
+        "title": { "type": "string" },
+        "prompt": { "type": "string" },
+        "problems": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/probabilityProblem" } }
+      }
+    }
+  }
+}
