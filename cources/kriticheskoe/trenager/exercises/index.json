@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "exerciseFiles": [
     "demo-software-sale.json",
     "example-coffee-productivity.json",

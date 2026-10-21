@@ -21,7 +21,7 @@
 
   function validateExercise(value) {
     object(value, "$ ");
-    if (value.schemaVersion !== 1) fail("$.schemaVersion", `ожидалась версия 1, получено ${String(value.schemaVersion)}`);
+    if (value.schemaVersion !== 2) fail("$.schemaVersion", `ожидалась версия 2, получено ${String(value.schemaVersion)}`);
     string(value.id, "$.id"); if (!idPattern.test(value.id)) fail("$.id", "используйте строчные латинские буквы, цифры и дефисы");
     if (!Number.isInteger(value.revision) || value.revision < 1) fail("$.revision", "ожидалось целое число от 1");
     string(value.title, "$.title");
@@ -47,16 +47,40 @@
     const fallacies = value.steps[1]; array(fallacies.cases, "$.steps[1].cases", 1); idsUnique(fallacies.cases, "$.steps[1].cases");
     fallacies.cases.forEach((item, i) => { array(item.options, `$.steps[1].cases[${i}].options`, 2); const optionIds = idsUnique(item.options, `$.steps[1].cases[${i}].options`); if (!optionIds.has(item.correctOptionId)) fail(`$.steps[1].cases[${i}].correctOptionId`, "нет такого варианта"); string(item.explanation, `$.steps[1].cases[${i}].explanation`); });
 
-    const probability = value.steps[2]; array(probability.problems, "$.steps[2].problems", 1); idsUnique(probability.problems, "$.steps[2].problems");
-    probability.problems.forEach((problem, i) => {
-      const path = `$.steps[2].problems[${i}]`; array(problem.rowLabels, `${path}.rowLabels`, 2); array(problem.columnLabels, `${path}.columnLabels`, 2);
-      if (problem.rowLabels.length !== 2 || problem.columnLabels.length !== 2) fail(path, "у таблицы должно быть по две строки и два столбца данных");
-      object(problem.correctCells, `${path}.correctCells`); ["r1c1", "r1c2", "r2c1", "r2c2"].forEach((key) => { const n = problem.correctCells[key]; if (typeof n !== "number" || n < 0 || n > 1) fail(`${path}.correctCells.${key}`, "ожидалось число от 0 до 1"); });
-      const sum = Object.values(problem.correctCells).reduce((a, b) => a + b, 0); if (Math.abs(sum - 1) > Math.max(problem.tolerance || 0, .000001)) fail(`${path}.correctCells`, `сумма равна ${sum}, а должна быть 1`);
-      if (!(problem.tolerance > 0 && problem.tolerance <= .1)) fail(`${path}.tolerance`, "ожидалось число больше 0 и не больше 0.1");
-      string(problem.answerFormatHint, `${path}.answerFormatHint`); if (!(problem.correctProbability >= 0 && problem.correctProbability <= 1)) fail(`${path}.correctProbability`, "ожидалось число от 0 до 1");
-      array(problem.verdictOptions, `${path}.verdictOptions`, 2); const verdictIds = idsUnique(problem.verdictOptions, `${path}.verdictOptions`); if (!verdictIds.has(problem.correctVerdict)) fail(`${path}.correctVerdict`, "нет такого варианта");
-      string(problem.referenceText, `${path}.referenceText`); array(problem.rubric, `${path}.rubric`, 1); array(problem.formalTextChecks, `${path}.formalTextChecks`);
+    const probability = value.steps[2];
+    object(probability.table, "$.steps[2].table");
+    const table = probability.table;
+    if (!["count", "probability"].includes(table.unit)) fail("$.steps[2].table.unit", "допустимы count или probability");
+    string(table.unitLabel, "$.steps[2].table.unitLabel"); string(table.context, "$.steps[2].table.context"); string(table.instructions, "$.steps[2].table.instructions");
+    array(table.rowLabels, "$.steps[2].table.rowLabels", 2); array(table.columnLabels, "$.steps[2].table.columnLabels", 2);
+    if (table.rowLabels.length !== 2 || table.columnLabels.length !== 2) fail("$.steps[2].table", "у таблицы должно быть по две строки и два столбца данных");
+    if (typeof table.allowUnknown !== "boolean") fail("$.steps[2].table.allowUnknown", "ожидалось логическое значение");
+    if (!(table.tolerance > 0 && table.tolerance <= .1)) fail("$.steps[2].table.tolerance", "ожидалось число больше 0 и не больше 0.1");
+    object(table.expectedCells, "$.steps[2].table.expectedCells");
+    const cellKeys = ["r1c1", "r1c2", "r1c3", "r2c1", "r2c2", "r2c3", "r3c1", "r3c2", "r3c3"];
+    cellKeys.forEach((key) => {
+      const n = table.expectedCells[key];
+      if (n === null && table.allowUnknown) return;
+      if (typeof n !== "number" || !Number.isFinite(n) || n < 0) fail(`$.steps[2].table.expectedCells.${key}`, "ожидалось неотрицательное число");
+      if (table.unit === "probability" && n > 1) fail(`$.steps[2].table.expectedCells.${key}`, "для вероятности ожидалось число не больше 1");
+    });
+    if (!cellKeys.some((key) => table.expectedCells[key] === null)) {
+      const c = table.expectedCells; const close = (a, b) => Math.abs(a - b) <= table.tolerance;
+      if (!close(c.r1c1 + c.r1c2, c.r1c3) || !close(c.r2c1 + c.r2c2, c.r2c3) || !close(c.r1c1 + c.r2c1, c.r3c1) || !close(c.r1c2 + c.r2c2, c.r3c2) || !close(c.r1c3 + c.r2c3, c.r3c3) || !close(c.r3c1 + c.r3c2, c.r3c3)) fail("$.steps[2].table.expectedCells", "итоги таблицы не согласованы с центральными ячейками");
+    }
+    array(table.sourceNotes, "$.steps[2].table.sourceNotes", 1); table.sourceNotes.forEach((note, i) => string(note, `$.steps[2].table.sourceNotes[${i}]`));
+    array(probability.followUpQuestions, "$.steps[2].followUpQuestions", 1); idsUnique(probability.followUpQuestions, "$.steps[2].followUpQuestions");
+    probability.followUpQuestions.forEach((question, i) => {
+      const path = `$.steps[2].followUpQuestions[${i}]`; string(question.prompt, `${path}.prompt`);
+      if (question.type === "number") {
+        if (!["count", "probability"].includes(question.answerUnit)) fail(`${path}.answerUnit`, "допустимы count или probability");
+        string(question.answerFormatHint, `${path}.answerFormatHint`); string(question.explanation, `${path}.explanation`);
+        if (typeof question.correctAnswer !== "number" || !Number.isFinite(question.correctAnswer)) fail(`${path}.correctAnswer`, "ожидалось число");
+        if (!(question.tolerance > 0 && question.tolerance <= .1)) fail(`${path}.tolerance`, "ожидалось число больше 0 и не больше 0.1");
+      } else if (question.type === "verdict") {
+        array(question.options, `${path}.options`, 2); const optionIds = idsUnique(question.options, `${path}.options`); if (!optionIds.has(question.correctOptionId)) fail(`${path}.correctOptionId`, "нет такого варианта");
+        string(question.explanationPrompt, `${path}.explanationPrompt`); string(question.referenceText, `${path}.referenceText`); array(question.rubric, `${path}.rubric`, 1); array(question.formalTextChecks, `${path}.formalTextChecks`);
+      } else fail(`${path}.type`, "допустимы number или verdict");
     });
     return value;
   }

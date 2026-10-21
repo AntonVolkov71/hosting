@@ -19,7 +19,7 @@ body {
   background: var(--paper);
   font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
-button, input, textarea, select { font: inherit; }
+button, input, select { font: inherit; }
 button { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 20; padding: .65rem 1rem; background: var(--ink); color: white; border-radius: .5rem; }
@@ -107,6 +107,8 @@ h1 span { color: inherit; }
 .step-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .step-card h3 { margin: 0; font-size: 1.75rem; }
 .step-intro { color: var(--muted); margin: .45rem 0 1.3rem; }
+.step-card--probability > h3 { font-size: 1.25rem; }
+.step-card--probability > .step-intro { margin: .3rem 0 .85rem; font-size: .84rem; line-height: 1.45; }
 .question-block { margin: 1.25rem 0; }
 .question-block > legend, .question-title { width: 100%; margin-bottom: .65rem; font-weight: 750; }
 fieldset.question-block { border: 0; padding: 0; }
@@ -115,8 +117,7 @@ fieldset.question-block { border: 0; padding: 0; }
 .choice input { margin-top: .25rem; accent-color: var(--ink); }
 .method-box { margin: -.1rem 0 .8rem 2rem; padding: .8rem; background: var(--soft); border-radius: var(--radius); }
 .method-box p { margin: 0 0 .35rem; font-size: .8rem; font-weight: 700; }
-textarea, .number-input, select { width: 100%; border: 1px solid #bbb7ae; border-radius: 9px; background: white; padding: .7rem .8rem; }
-textarea { min-height: 110px; resize: vertical; }
+.number-input, select { width: 100%; border: 1px solid #bbb7ae; border-radius: 9px; background: white; padding: .7rem .8rem; }
 .case { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .problem { margin: 1.25rem 0 0; padding: 0; }
 .problem + .problem { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
@@ -130,6 +131,19 @@ textarea { min-height: 110px; resize: vertical; }
 .probability-table td { background: white; }
 .probability-table .total { background: var(--soft); font-weight: 750; }
 .probability-table input { min-width: 6rem; text-align: center; }
+.probability-table--editable input { min-height: 44px; }
+.probability-table input.is-correct { border-color: var(--ink); border-width: 2px; }
+.probability-table input.is-wrong { border-color: var(--danger); border-width: 2px; }
+.answer-unit { margin: .55rem 0 0; font-size: .8rem; font-weight: 700; }
+.step-passage { margin: .75rem 0 1.25rem !important; }
+.table-task-title { margin-top: 1rem !important; font-size: 1rem !important; }
+.table-instructions { margin: .2rem 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.substep-label { margin: 0 0 .35rem; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.follow-up-section { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.follow-up-title { margin: 0 0 .8rem; font-size: 1rem; }
+.follow-up-question { margin-top: 1rem; }
+.reference-table { width: 100%; margin: .75rem 0 1rem; border-collapse: collapse; }
+.reference-table th, .reference-table td { padding: .55rem; border: 1px solid var(--line); text-align: center; }
 .inline-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .inline-fields label { font-weight: 700; font-size: .85rem; }
 .inline-fields input, .inline-fields select { margin-top: .35rem; font-weight: 400; }
@@ -155,6 +169,10 @@ textarea { min-height: 110px; resize: vertical; }
 .result-answer { color: var(--ink); font-weight: 400; }
 .exact-answer { margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--ink); background: var(--soft); }
 .exact-answer h4 { margin-top: 0; }
+.answer-details { margin-top: 1rem; border-top: 1px solid var(--line); }
+.answer-details > summary { padding: .8rem 0; cursor: pointer; font-weight: 700; }
+.answer-details__content { padding-top: .1rem; }
+.answer-details__content .exact-answer:first-child { margin-top: .2rem; }
 .reference-claim { margin-bottom: 1.1rem !important; }
 .reference-claim > strong, .reference-method-label { display: block; }
 .reference-method-label { margin-top: .4rem; font-size: .85rem; font-weight: 700; }
